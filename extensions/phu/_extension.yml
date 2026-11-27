@@ -6,11 +6,16 @@ quarto-required: ">=1.4.0"
 # filters: [phu]              (only the filter, e.g. with elsevier-pdf)
 contributes:
   filters:
+    - path: theorem-classes.lua
+      at: pre-ast
     - phu.lua
   formats:
     common:
       phu-look: true
       filters:
+        - path: theorem-classes.lua   # ::: {.definition name="..."} as a theorem
+          at: pre-ast
+        - code-appendix.lua   # PDF only, with `code-appendix: true`; before phu.lua
         - phu.lua
       number-sections: true
       toc: true

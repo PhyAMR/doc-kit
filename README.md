@@ -49,6 +49,14 @@ subtitle, authors, date and abstract go under the chapter title and its
 bibliography joins the book's. Labels start with the report's name
 (`#sec-hw1-intro`) so they stay unique in the book.
 
+With `code-appendix: true` (a report's front matter, a book's `_quarto.yml`)
+the PDF moves the code of every executed cell to a final *Code* appendix,
+grouped by chapter (books) or section (reports). The text keeps a linked
+reference (*code 2.1 · p. 14*) where the code was, and each block in the
+appendix names the figure it draws and links back. Outputs and plain fenced
+code stay in place; `#| classes: keep-code` keeps one cell's code in the text.
+HTML and EPUB are unchanged (`extensions/phu/code-appendix.lua`).
+
 Quarto doesn't follow links *inside* `_extensions`, so the whole folder is
 linked. LaTeX documents use `\usepackage{phunotes}`, found through
 `$TEXMFHOME`. `newdoc link` on a folder with a copied `_extensions/` renames it

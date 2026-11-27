@@ -98,6 +98,14 @@ By @def-thing, the result holds.
 Trivial.
 :::
 
+::: {.exercise name="Class form"}
+Numbered and titled like the id form (theorem-classes.lua).
+:::
+
+::: {.solution}
+As above.
+:::
+
 ::: {.callout-note}
 A note callout.
 :::
