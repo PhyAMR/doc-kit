@@ -21,12 +21,12 @@ newdoc link   [DIR]  # point an existing Quarto folder at the kit
 | `projects/` | Skeletons: `book`, `report`, `paper`, `tex`, plus their `.gitignore`s |
 | `extensions/phu` | Quarto extension: `phu-pdf` / `phu-html` / `phu-epub` formats and the `phu` filter (the notes look, shared macros) |
 | `extensions/quarto-journals/elsevier` | [quarto-journals/elsevier](https://github.com/quarto-journals/elsevier) 0.4.5, vendored unchanged (MIT, its own `LICENSE`) |
-| `latex/` | `phumacros.sty` (math macros), `phunotes.sty` (macros + the notes look), `phu-macros.tex` |
+| `latex/` | `phumacros.sty` (math packages: amsmath, mathtools, physics, braket, witharrows, [phuannotate](https://github.com/PhyAMR/phuannotate) when installed + the macros), `phunotes.sty` (macros + the notes look), `phu-macros.tex` |
 | `extensions/phu/phu-output.lua` | Styles code output by kind: console text, displayed tables, matrices (self-contained, vendorable) |
 | `python/` | `phu.py` + `phu.mplstyle`: displayed values by type, plot style, plate helpers |
 | `r/phu.R` | The same for R: data frames and matrices by class, base graphics and ggplot2 (`theme_phu()`) |
 | `tests/` | The lab: fixtures, course corpus, runner and dashboard (`tests/run`, see below) |
-| `snippets/` | VS Code-format snippets (Quarto, LaTeX, math, Python, R, Julia, Rust, shell), usable from LuaSnip/blink/friendly-snippets |
+| `snippets/` | VS Code-format snippets (Quarto, LaTeX, math, Python, R, Julia, Rust, shell), usable from LuaSnip/blink/friendly-snippets; `luasnip/math.lua`: LuaSnip math snippets that expand as you type (needs a `math` filetype extended by tex/quarto/markdown and a `mathzone` module, see the nvim config) |
 
 A new Quarto project has no copied extensions and no `.cls` files:
 

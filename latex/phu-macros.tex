@@ -26,12 +26,40 @@
 \providecommand{\sprod}[2]{\left\langle \boldsymbol{#1},\boldsymbol{#2}\right\rangle}
 \providecommand{\set}[1]{\left\{ #1 \right\}}
 
-% --- vectors and derivatives (the bits of `physics` actually used) ----
+% --- physics package ------------------------------------------------
+% The PDF loads the real package (phumacros.sty, before this file, so its
+% versions win there, with their optional forms: \dv[2]{f}{x}, \pdv{f}{x}{y},
+% \qty(...)). These are the plain forms the snippets write, for HTML and EPUB.
 \providecommand{\vb}[1]{\boldsymbol{#1}}
+\providecommand{\vu}[1]{\hat{\boldsymbol{#1}}}
+\providecommand{\expval}[1]{\left\langle #1 \right\rangle}
+\providecommand{\mel}[3]{\left\langle #1 \middle| #2 \middle| #3 \right\rangle}
+\providecommand{\ketbra}[2]{\left| #1 \right\rangle\!\left\langle #2 \right|}
+\providecommand{\comm}[2]{\left[ #1, #2 \right]}
+\providecommand{\acomm}[2]{\left\{ #1, #2 \right\}}
+\providecommand{\order}[1]{\mathcal{O}\left( #1 \right)}
+\providecommand{\eval}[1]{\left. #1 \right|}
+\providecommand{\grad}{\boldsymbol{\nabla}}
+\providecommand{\vdot}{\boldsymbol{\cdot}}
+\providecommand{\curl}{\boldsymbol{\nabla}\times}
+\providecommand{\laplacian}{\nabla^2}
+% braket syntax (\braket{a|b}, \braket{a|A|b}): the braket package in the PDF
+\providecommand{\ket}[1]{\left| #1 \right\rangle}
+\providecommand{\bra}[1]{\left\langle #1 \right|}
+\providecommand{\braket}[1]{\left\langle #1 \right\rangle}
 \renewcommand{\vec}[1]{\boldsymbol{#1}}
 \providecommand{\dd}{\mathrm{d}}
 \providecommand{\dv}[2]{\frac{\mathrm{d}#1}{\mathrm{d}#2}}
 \providecommand{\pdv}[2]{\frac{\partial #1}{\partial #2}}
+
+% --- phuannotate ------------------------------------------------------
+% The PDF draws rings and arrows (the phuannotate package, loaded before
+% this file when it is installed: ~/code/phuannotate).
+% HTML and EPUB draw an annotated display equation as an image (phu.lua);
+% in inline math they box the term and put the note after it.
+\providecommand{\emark}[3][]{\boxed{#3}}
+\providecommand{\enote}[3][]{\quad\text{(#3)}}
+\providecommand{\emargin}[3][]{\quad\text{(#3)}}
 
 % --- probability ------------------------------------------------------
 \providecommand{\E}{\mathbb{E}}
@@ -43,7 +71,7 @@
 % --- operators --------------------------------------------------------
 \DeclareMathOperator*{\argmax}{arg\,max}
 \DeclareMathOperator*{\argmin}{arg\,min}
-\DeclareMathOperator{\Tr}{Tr}
+\providecommand{\Tr}{\operatorname{Tr}}
 \DeclareMathOperator{\sgn}{sgn}
 
 % --- colour emphasis --------------------------------------------------

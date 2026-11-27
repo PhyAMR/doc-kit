@@ -213,79 +213,72 @@
   "thm": {
     "prefix": "thm",
     "body": [
-      "::: {#thm-$1}",
-      "## $2",
-      "$3",
+      "::: {.theorem name=\"$1\"}",
+      "$2",
       ":::",
       "$0"
     ],
-    "description": "Theorem (@thm-...)"
+    "description": "theorem"
   },
   "lem": {
     "prefix": "lem",
     "body": [
-      "::: {#lem-$1}",
-      "## $2",
-      "$3",
+      "::: {.lemma name=\"$1\"}",
+      "$2",
       ":::",
       "$0"
     ],
-    "description": "Lemma (@lem-...)"
+    "description": "lemma"
   },
   "prop": {
     "prefix": "prop",
     "body": [
-      "::: {#prop-$1}",
-      "## $2",
-      "$3",
+      "::: {.proposition name=\"$1\"}",
+      "$2",
       ":::",
       "$0"
     ],
-    "description": "Proposition (@prop-...)"
+    "description": "proposition"
   },
   "cor": {
     "prefix": "cor",
     "body": [
-      "::: {#cor-$1}",
-      "## $2",
-      "$3",
+      "::: {.corollary name=\"$1\"}",
+      "$2",
       ":::",
       "$0"
     ],
-    "description": "Corollary (@cor-...)"
+    "description": "corollary"
   },
   "def": {
     "prefix": "def",
     "body": [
-      "::: {#def-$1}",
-      "## $2",
-      "$3",
+      "::: {.definition name=\"$1\"}",
+      "$2",
       ":::",
       "$0"
     ],
-    "description": "Definition (@def-...)"
+    "description": "definition"
   },
   "exm": {
     "prefix": "exm",
     "body": [
-      "::: {#exm-$1}",
-      "## $2",
-      "$3",
+      "::: {.example name=\"$1\"}",
+      "$2",
       ":::",
       "$0"
     ],
-    "description": "Example (@exm-...)"
+    "description": "example"
   },
   "exr": {
     "prefix": "exr",
     "body": [
-      "::: {#exr-$1}",
-      "## $2",
-      "$3",
+      "::: {.exercise name=\"$1\"}",
+      "$2",
       ":::",
       "$0"
     ],
-    "description": "Exercise (@exr-...)"
+    "description": "exercise"
   },
   "hdr": {
     "prefix": "hdr",
@@ -432,6 +425,18 @@
       "## ${2:First slide}",
       "",
       "$0"
+    ]
+  },
+  "DispWithArrows": {
+    "prefix": "dwa",
+    "description": "DispWithArrows in a LaTeX cell (PDF; SVG in HTML)",
+    "body": [
+      "```{=latex}",
+      "\\begin{DispWithArrows}[displaystyle, format=ll]",
+      "$1 &= $2 \\Arrow{$3} \\\\\\\\",
+      "   &= $0",
+      "\\end{DispWithArrows}",
+      "```"
     ]
   }
 }

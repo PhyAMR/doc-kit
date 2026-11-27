@@ -13,6 +13,11 @@ chmod +x bin/newdoc
 ln -sfn "$REPO/bin/newdoc" "$BIN/newdoc"
 ln -sfn "$REPO/latex" "$TEXMFHOME/tex/latex/phu"
 echo "newdoc -> $BIN/newdoc; phunotes/phumacros -> $TEXMFHOME/tex/latex/phu"
+# \emark \enote \emargin come from a package of their own; phumacros
+# loads it when TeX finds it and boxes the term otherwise
+if ! kpsewhich phuannotate.sty >/dev/null 2>&1; then
+  echo "phuannotate (annotated equations) not found: clone github.com/PhyAMR/phuannotate and run make install"
+fi
 
 if [[ ! -f $CONF ]]; then
   cp author.conf.example "$CONF"

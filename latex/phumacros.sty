@@ -11,8 +11,17 @@
 % bm builds bold math from the legacy fonts; with unicode-math (LuaLaTeX,
 % XeLaTeX) \boldsymbol uses the math font's bold version instead
 \@ifpackageloaded{unicode-math}{\providecommand{\bm}[1]{\boldsymbol{#1}}}{\RequirePackage{bm}}
+% physics before braket: physics gives \qty \expval \comm \dv[2] \pdv{f}{x}{y}
+% \grad \order...; braket, loaded after it, keeps \bra \ket \braket{a|b|c} as
+% the notes write them (physics would read \braket{a|b} as <a|b|a|b>)
+\RequirePackage{physics}
 \RequirePackage{braket}   % \ket \bra \braket
 \RequirePackage{xcolor}
+\RequirePackage{witharrows}   % DispWithArrows: equations with an arrow explaining each step
+% \emark \enote \emargin: ring a term, an arrow to a note. A package of its
+% own (github.com/PhyAMR/phuannotate, ~/code/phuannotate: make install);
+% without it phu-macros.tex boxes the term and puts the note after it.
+\IfFileExists{phuannotate.sty}{\RequirePackage{phuannotate}}{}
 
 \input{phu-macros.tex}
 

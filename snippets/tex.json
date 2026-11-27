@@ -207,5 +207,25 @@
       "\\end{exercise}$0"
     ],
     "description": "Exercise"
+  },
+  "DispWithArrows": {
+    "prefix": "dwa",
+    "description": "DispWithArrows: aligned steps, an arrow explains each",
+    "body": [
+      "\\begin{DispWithArrows}[displaystyle, format=ll]",
+      "\t$1 &= $2 \\Arrow{$3} \\\\\\\\",
+      "\t   &= $0",
+      "\\end{DispWithArrows}"
+    ]
+  },
+  "DispWithArrows*": {
+    "prefix": "dwas",
+    "description": "DispWithArrows*, no equation numbers",
+    "body": [
+      "\\begin{DispWithArrows*}[displaystyle, format=ll]",
+      "\t$1 &= $2 \\Arrow{$3} \\\\\\\\",
+      "\t   &= $0",
+      "\\end{DispWithArrows*}"
+    ]
   }
 }

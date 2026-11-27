@@ -7,6 +7,8 @@
      them in every formula.
 
   2. LaTeX cells. A ```{=latex} block is passed through to the PDF as is.
+     So is a $$ display equation with \emark (phuannotate), which HTML and
+     EPUB show as an image too.
      For HTML and EPUB every block is compiled (lualatex, as the PDF, and
      pdftocairo, in a standalone page where \newpage and friends do
      nothing) and shown as an SVG image if it draws anything; blocks that
@@ -74,7 +76,9 @@ local function mathjax_macros()
 end
 
 local function svg_preamble()
-  local lines = { "\\documentclass[border=2pt]{standalone}", "\\usepackage{phunotes}" }
+  -- varwidth: display math (DispWithArrows, equation) needs a line width to
+  -- sit in; pictures keep their natural size either way
+  local lines = { "\\documentclass[border=2pt,varwidth]{standalone}", "\\usepackage{phunotes}" }
   for _, p in ipairs(packages) do
     table.insert(lines, "\\usepackage{" .. p .. "}")
   end
@@ -110,10 +114,19 @@ local function to_svg(code)
     local tex = pandoc.path.join({ tmp, "cell.tex" })
     write(tex, source)
     -- from the document's folder, so \includegraphics/\input paths work
-    local ok = pandoc.system.with_working_directory(docdir, function()
-      return pcall(pandoc.pipe, "lualatex",
-        { "-interaction=nonstopmode", "-halt-on-error", "-output-directory=" .. tmp, tex }, "")
-    end)
+    local function lualatex()
+      return pandoc.system.with_working_directory(docdir, function()
+        return pcall(pandoc.pipe, "lualatex",
+          { "-interaction=nonstopmode", "-halt-on-error", "-output-directory=" .. tmp, tex }, "")
+      end)
+    end
+    local ok = lualatex()
+    -- TikZ "remember picture" (witharrows' arrows) is placed on a second pass
+    local aux = read(pandoc.path.join({ tmp, "cell.aux" })) or ""
+    local first_log = read(pandoc.path.join({ tmp, "cell.log" })) or ""
+    if ok and (aux:find("pgfsyspdfmark", 1, true) or first_log:find("Rerun", 1, true)) then
+      ok = lualatex()
+    end
     local pdf = pandoc.path.join({ tmp, "cell.pdf" })
     if not ok or not read(pdf) then
       local log = read(pandoc.path.join({ tmp, "cell.log" })) or ""
@@ -147,6 +160,35 @@ local function expand_math(el)
   end
   el.text = expanded[el.text]
   return el
+end
+
+-- Inline math with \emargin / \enote (phuannotate): a web page has no
+-- margin, and the note's own \(…\) would end the formula early. The note
+-- moves out, in brackets after the formula; the term stays, boxed by the
+-- fallback macro (phu-macros.tex).
+local function split_notes(text)
+  local notes = {}
+  local function take(note) table.insert(notes, note:sub(2, -2)) return "" end
+  for _, cmd in ipairs({ "emargin", "enote" }) do
+    text = text:gsub("\\" .. cmd .. "%s*%b[]%s*%b{}%s*(%b{})", take)
+    text = text:gsub("\\" .. cmd .. "%s*%b{}%s*(%b{})", take)
+  end
+  return text, notes
+end
+
+local function inline_notes(el, epub)
+  local text, notes = split_notes(el.text)
+  local math = pandoc.Math("InlineMath", text)
+  local out = pandoc.List({ epub and expand_math(math) or math })
+  for _, note in ipairs(notes) do
+    local doc = pandoc.read(note, "markdown+tex_math_single_backslash")
+    local content = doc.blocks[1] and doc.blocks[1].content or pandoc.List()
+    if epub then content = content:walk({ Math = expand_math }) end
+    out:insert(pandoc.Space())
+    out:insert(pandoc.Span(pandoc.List({ pandoc.Str("(") }) .. content .. pandoc.List({ pandoc.Str(")") }),
+      pandoc.Attr("", { "phu-annote" })))
+  end
+  return out
 end
 
 -- 4. the look ----------------------------------------------------------
@@ -352,6 +394,22 @@ return {
   },
   {
     Math = function(el)
+      -- an annotated display equation (\emark, phuannotate): drawn by LaTeX,
+      -- shown as an image; MathJax can't draw rings and arrows
+      local web = quarto.doc.is_format("html") or quarto.doc.is_format("epub")
+      if web and el.mathtype == "DisplayMath" and el.text:find("\\emark", 1, true) then
+        -- a full-width box: the page would otherwise shrink to the formula
+        -- and cut off the notes beside it
+        local svg = to_svg("\\begin{minipage}{\\linewidth}\\[" .. el.text .. "\\]\\end{minipage}")
+        if svg and svg ~= "" then
+          return pandoc.Image({}, "data:image/svg+xml;base64," .. quarto.base64.encode(svg), "",
+            pandoc.Attr("", { "phu-svg" }, { width = "100%" }))
+        end
+      end
+      if web and el.mathtype == "InlineMath"
+          and (el.text:find("\\emargin", 1, true) or el.text:find("\\enote", 1, true)) then
+        return inline_notes(el, quarto.doc.is_format("epub"))
+      end
       if quarto.doc.is_format("epub") then return expand_math(el) end
     end,
     Div = function(el)
@@ -369,7 +427,11 @@ return {
       local svg = to_svg(el.text)
       if not svg or svg == "" then return {} end
       local src = "data:image/svg+xml;base64," .. quarto.base64.encode(svg)
-      return pandoc.Para({ pandoc.Image({}, src, "", pandoc.Attr("", { "phu-svg" })) })
+      -- an equation is drawn line-wide: at the column's width its text
+      -- matches the math around it; pictures keep their own size
+      local equation = el.text:find("\\begin{%a*WithArrows") or el.text:find("\\emark", 1, true)
+      return pandoc.Para({ pandoc.Image({}, src, "",
+        pandoc.Attr("", { "phu-svg" }, equation and { width = "100%" } or {})) })
     end,
   },
   { Pandoc = reports_in_book },
